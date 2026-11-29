@@ -1335,7 +1335,7 @@ export default function App() {
               )}
             </div>
 
-            <div>
+            <div className="hidden lg:block">
               <button 
                 onClick={saveProforma}
                 disabled={!client.name || total === 0 || items.length === 0}
@@ -1346,7 +1346,7 @@ export default function App() {
               </button>
             </div>
             
-            <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-medium">
+            <div className="hidden lg:flex items-center justify-center gap-2 text-[10px] text-slate-400 font-medium">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               <span>Sauvegarde Cloud Supabase</span>
               <span>•</span>
