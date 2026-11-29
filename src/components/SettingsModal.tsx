@@ -293,7 +293,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       }}
                     />
                   </label>
-                  )}
                 </div>
 
                 {/* Logo Dimensions */}
@@ -429,7 +428,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       }}
                     />
                   </label>
-                  )}
                 </div>
               </div>
             </div>
