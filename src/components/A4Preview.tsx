@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { format } from 'date-fns';
 import { CompanyInfo, ClientInfo, ProformaItem, BusinessType } from '../types';
 import { getConditions, getConditionsTitle, getAcompteRate, getBusinessTypeLabel } from '../lib/conditions';
@@ -67,22 +67,66 @@ export default function A4Preview({
   const acompte = Math.round(total * (acompteRate / 100));
   const conditions = getConditions(docType, businessType);
   const conditionsTitle = getConditionsTitle(businessType);
+  const [zoom, setZoom] = useState(1);
+
+  const handleWheel = (e: React.WheelEvent) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      setZoom((z) => Math.min(2, Math.max(0.5, Number((z + delta).toFixed(2)))));
+    }
+  };
 
   return (
-    <section className={`flex-1 bg-slate-200/80 flex flex-col items-center justify-start p-2 sm:p-6 md:p-8 overflow-x-hidden overflow-y-auto relative ${mobileView === 'preview' ? 'flex' : 'hidden lg:flex'}`}>
-      {/* Barre d'état flottante de l'aperçu */}
-      <div className="mb-4 hidden sm:flex items-center gap-3 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-xs text-xs font-medium text-slate-600 animate-fade-in">
+    <section
+      onWheel={handleWheel}
+      className={`flex-1 bg-slate-200/80 flex flex-col items-center justify-start p-2 sm:p-6 md:p-8 overflow-auto relative touch-pan-x touch-pan-y pinch-zoom ${mobileView === 'preview' ? 'flex' : 'hidden lg:flex'}`}
+    >
+      {/* Barre d'état flottante de l'aperçu + Contrôles de zoom */}
+      <div className="mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3 bg-white/90 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-xs text-xs font-medium text-slate-600 animate-fade-in sticky top-0 z-20 shrink-0">
         <span className="flex items-center gap-1.5 font-bold text-slate-800">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Rendu A4 Direct
+          <span className="hidden sm:inline">Rendu A4 Direct</span>
+          <span className="sm:hidden">A4</span>
         </span>
+        <span className="text-slate-300 hidden md:inline">•</span>
+        <span className="text-[11px] font-mono text-slate-500 hidden md:inline">210 × 297 mm</span>
         <span className="text-slate-300">•</span>
-        <span className="text-[11px] font-mono text-slate-500">210 × 297 mm (300 DPI)</span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))))}
+            className="w-6 h-6 rounded-full hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 cursor-pointer"
+            title="Dézoomer"
+          >
+            −
+          </button>
+          <button
+            type="button"
+            onClick={() => setZoom(1)}
+            className="px-1.5 py-0.5 rounded hover:bg-slate-100 font-mono text-[11px] font-bold text-slate-700 cursor-pointer min-w-[42px] text-center"
+            title="Réinitialiser le zoom (100%)"
+          >
+            {Math.round(zoom * 100)}%
+          </button>
+          <button
+            type="button"
+            onClick={() => setZoom((z) => Math.min(2, Number((z + 0.15).toFixed(2))))}
+            className="w-6 h-6 rounded-full hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 cursor-pointer"
+            title="Zoomer"
+          >
+            +
+          </button>
+        </div>
       </div>
 
       <div
-        className="w-full max-w-[620px] bg-white paper-shadow ring-1 ring-slate-900/10 rounded-xs flex flex-col relative overflow-hidden @container transition-all"
-        style={{ aspectRatio: '1 / 1.4142' }}
+        className="bg-white paper-shadow ring-1 ring-slate-900/10 rounded-xs flex flex-col relative overflow-hidden @container transition-all shrink-0"
+        style={{
+          width: `${zoom * 100}%`,
+          maxWidth: `${620 * zoom}px`,
+          aspectRatio: '1 / 1.4142',
+        }}
       >
 
         {/* ── EN-TÊTE NAVY PLEIN ─────────────────────────────────────── */}
