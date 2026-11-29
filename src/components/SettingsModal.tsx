@@ -13,8 +13,10 @@ import {
   FileCheck, 
   UploadCloud,
   AlertCircle,
-  Sliders
+  Sliders,
+  PenTool
 } from 'lucide-react';
+import SignaturePad from './SignaturePad';
 import { CompanyInfo, DEFAULT_COMPANY } from '../types';
 import { loadCompanyImages, saveCompanySettings } from '../lib/supabase-helpers';
 import { validateCompanyInfo } from '../lib/validation';
@@ -42,6 +44,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [isSavingSettings, setIsSavingSettings] = useState(false);
   const [settingsSaved, setSettingsSaved] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showSignaturePad, setShowSignaturePad] = useState(false);
 
   if (!isOpen) return null;
 
@@ -290,6 +293,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       }}
                     />
                   </label>
+                  )}
                 </div>
 
                 {/* Logo Dimensions */}
@@ -325,16 +329,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <div className="p-4 rounded-2xl border border-border bg-slate-50/60 space-y-3">
                   <div className="flex justify-between items-center">
                     <h4 className="text-xs font-bold text-slate-900">Signature</h4>
-                    {companyInfo.signature && (
-                      <button 
-                        onClick={() => setCompanyInfo({ ...companyInfo, signature: undefined })}
-                        className="text-[10px] font-bold text-destructive hover:underline cursor-pointer"
-                      >
-                        Supprimer
-                      </button>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {!showSignaturePad && (
+                        <button
+                          type="button"
+                          onClick={() => setShowSignaturePad(true)}
+                          className="text-[10px] font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                        >
+                          <PenTool size={11} />
+                          Signer
+                        </button>
+                      )}
+                      {companyInfo.signature && (
+                        <button 
+                          onClick={() => setCompanyInfo({ ...companyInfo, signature: undefined })}
+                          className="text-[10px] font-bold text-destructive hover:underline cursor-pointer"
+                        >
+                          Supprimer
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <label className="border border-dashed border-slate-300 hover:border-secondary rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer hover:bg-white transition-all text-center min-h-[90px]">
+                  {showSignaturePad ? (
+                    <SignaturePad
+                      onSave={(dataUrl) => {
+                        setCompanyInfo((prev) => ({ ...prev, signature: dataUrl }));
+                        setShowSignaturePad(false);
+                      }}
+                      onCancel={() => setShowSignaturePad(false)}
+                    />
+                  ) : (
+                    <label className="border border-dashed border-slate-300 hover:border-secondary rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer hover:bg-white transition-all text-center min-h-[90px]">
                     {companyInfo.signature ? (
                       <img src={companyInfo.signature} alt="Signature" className="max-h-12 object-contain" />
                     ) : (
@@ -361,6 +386,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       }}
                     />
                   </label>
+                  )}
                 </div>
 
                 {/* Cachet */}
@@ -403,6 +429,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       }}
                     />
                   </label>
+                  )}
                 </div>
               </div>
             </div>
