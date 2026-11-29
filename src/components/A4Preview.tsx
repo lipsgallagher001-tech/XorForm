@@ -299,32 +299,46 @@ export default function A4Preview({
             </thead>
             <tbody>
               {items.length === 0 ? (
-                <tr>
-                  <td colSpan={businessType === 'WEB' ? 2 : 4} className="py-[4cqw] px-[2cqw] text-center text-slate-300 italic text-[1.2cqw]">
-                    {businessType === 'WEB' ? 'Aucune prestation web ajoutée' : 'Aucune prestation ajoutée'}
-                  </td>
-                </tr>
-              ) : (
-                items.map((item, i) => (
-                  <tr key={item.id || i} className="border-b border-slate-100 last:border-0 even:bg-slate-50/40">
-                    <td className="py-[1.2cqw] px-[2cqw] text-slate-700 font-medium">
-                      {item.description || 'Sans description'}
-                    </td>
-                    {businessType !== 'WEB' && (
-                      <>
-                        <td className="py-[1.2cqw] px-[1.2cqw] text-center text-primary font-mono font-bold">
-                          {item.quantity}
-                        </td>
-                        <td className="py-[1.2cqw] px-[2cqw] text-right text-slate-400 font-mono font-semibold whitespace-nowrap tabular-nums">
-                          {item.unitPrice.toLocaleString('fr-FR').replace(/[\u202f\u00a0\s]/g, ' ')} F
-                        </td>
-                      </>
-                    )}
-                    <td className="py-[1.2cqw] px-[2.5cqw] text-right font-mono font-black text-primary whitespace-nowrap tabular-nums">
-                      {(item.quantity * item.unitPrice).toLocaleString('fr-FR').replace(/[\u202f\u00a0\s]/g, ' ')} F
+                <>
+                  <tr className="border-b border-slate-100">
+                    <td colSpan={businessType === 'WEB' ? 2 : 4} className="py-[1.2cqw] px-[2cqw] text-center text-slate-300 italic text-[1.2cqw]">
+                      {businessType === 'WEB' ? 'Aucune prestation web ajoutée' : 'Aucune prestation ajoutée'}
                     </td>
                   </tr>
-                ))
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <tr key={`empty-${idx}`} className="border-b border-slate-100 last:border-0">
+                      <td colSpan={businessType === 'WEB' ? 2 : 4} className="py-[1.2cqw] px-[2cqw]">&nbsp;</td>
+                    </tr>
+                  ))}
+                </>
+              ) : (
+                <>
+                  {items.map((item, i) => (
+                    <tr key={item.id || i} className="border-b border-slate-100 last:border-0 even:bg-slate-50/40">
+                      <td className="py-[1.2cqw] px-[2cqw] text-slate-700 font-medium">
+                        {item.description || 'Sans description'}
+                      </td>
+                      {businessType !== 'WEB' && (
+                        <>
+                          <td className="py-[1.2cqw] px-[1.2cqw] text-center text-primary font-mono font-bold">
+                            {item.quantity}
+                          </td>
+                          <td className="py-[1.2cqw] px-[2cqw] text-right text-slate-400 font-mono font-semibold whitespace-nowrap tabular-nums">
+                            {item.unitPrice.toLocaleString('fr-FR').replace(/[\u202f\u00a0\s]/g, ' ')} F
+                          </td>
+                        </>
+                      )}
+                      <td className="py-[1.2cqw] px-[2.5cqw] text-right font-mono font-black text-primary whitespace-nowrap tabular-nums">
+                        {(item.quantity * item.unitPrice).toLocaleString('fr-FR').replace(/[\u202f\u00a0\s]/g, ' ')} F
+                      </td>
+                    </tr>
+                  ))}
+                  {Array.from({ length: Math.max(0, 6 - items.length) }).map((_, idx) => (
+                    <tr key={`empty-${idx}`} className="border-b border-slate-100 last:border-0">
+                      <td colSpan={businessType === 'WEB' ? 2 : 4} className="py-[1.2cqw] px-[2cqw]">&nbsp;</td>
+                    </tr>
+                  ))}
+                </>
               )}
             </tbody>
           </table>
