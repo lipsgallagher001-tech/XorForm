@@ -689,9 +689,9 @@ export default function App() {
     <div className="h-screen bg-slate-50/50 text-foreground font-sans flex flex-col overflow-hidden">
       
       {/* ── BARRE DE NAVIGATION SUPÉRIEURE ULTRA-MODERNE ── */}
-      <header className="h-16 glass-header border-b border-border/80 flex items-center justify-between px-4 sm:px-6 shrink-0 z-30 relative shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-slate-900 via-slate-800 to-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tighter shadow-md ring-1 ring-white/20">
+      <header className="h-16 glass-header border-b border-border/80 flex items-center justify-between px-3 sm:px-6 shrink-0 z-30 relative shadow-xs">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-linear-to-br from-slate-900 via-slate-800 to-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tighter shadow-md ring-1 ring-white/20 shrink-0">
             X
           </div>
           <div className="flex flex-col">
@@ -707,14 +707,14 @@ export default function App() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Nouveau Document Button */}
           <button
             onClick={() => {
               resetForm();
               addToast('info', 'Formulaire réinitialisé pour un nouveau document.', 'Nouveau document');
             }}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
             title="Créer un nouveau document vierge"
           >
             <FilePlus size={15} className="text-secondary" />
@@ -732,7 +732,7 @@ export default function App() {
                 setIsLoadingData(false);
               }
             }}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all cursor-pointer relative"
+            className="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all cursor-pointer relative"
           >
             <HistoryIcon size={15} />
             <span className="hidden sm:inline">Historique</span>
@@ -790,17 +790,18 @@ export default function App() {
               discountPercent
             })}
             disabled={isGeneratingPDF || items.length === 0}
-            className="bg-primary hover:bg-slate-800 active:scale-[0.98] text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
+            className="bg-primary hover:bg-slate-800 active:scale-[0.98] text-white px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 sm:gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm whitespace-nowrap shrink-0"
           >
             {isGeneratingPDF ? (
               <>
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span className="hidden xs:inline">Génération...</span>
+                <span className="hidden sm:inline">Génération...</span>
               </>
             ) : (
               <>
                 <Download size={14} />
-                <span>Exporter PDF</span>
+                <span className="sm:hidden">PDF</span>
+                <span className="hidden sm:inline">Exporter PDF</span>
               </>
             )}
           </button>
