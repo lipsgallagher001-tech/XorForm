@@ -330,6 +330,11 @@ const generatePDFInternal = async (proforma: Proforma, company: CompanyInfo): Pr
     cleanText(fmtCur(item.quantity * item.unitPrice)),
   ]);
 
+  const MIN_TABLE_ROWS = 6;
+  while (tableData.length < MIN_TABLE_ROWS) {
+    tableData.push(isWebMode ? [' ', ''] : [' ', '', '', '']);
+  }
+
   const tableColStyles = isWebMode ? {
     0: { cellWidth: 'auto' as const, textColor: [51, 65, 85] as [number, number, number] },
     1: { halign: 'right' as const, cellWidth: 42, textColor: [...PRIMARY] as [number, number, number], fontStyle: 'bold' as const },
@@ -514,11 +519,14 @@ const generatePDFInternal = async (proforma: Proforma, company: CompanyInfo): Pr
   };
 
   const condWrapped = condDefs.map(d => wrapCond(d, condColW));
-  const rowH = [
-    Math.max(condWrapped[0].length, condWrapped[1].length) * COND_LH,
-    Math.max(condWrapped[2].length, condWrapped[3].length) * COND_LH,
-  ];
-  const condBoxH = COND_HDR + COND_PY + rowH[0] + COND_PY + rowH[1] + COND_PY;
+  const numCondRows = Math.ceil(condWrapped.length / 2);
+  const rowH: number[] = [];
+  for (let r = 0; r < numCondRows; r++) {
+    const leftLen = condWrapped[r * 2]?.length || 0;
+    const rightLen = condWrapped[r * 2 + 1]?.length || 0;
+    rowH.push(Math.max(leftLen, rightLen) * COND_LH);
+  }
+  const condBoxH = COND_HDR + COND_PY + rowH.reduce((acc, h) => acc + h + COND_PY, 0);
 
   doc.setDrawColor(...SLATE100);
   doc.setFillColor(...WHITE);
@@ -545,10 +553,11 @@ const generatePDFInternal = async (proforma: Proforma, company: CompanyInfo): Pr
   doc.text(condHeaderTitle, ML + COND_PX + 7, y + 5);
 
   const condStartY = y + COND_HDR + COND_PY;
-  for (let row = 0; row < 2; row++) {
-    const rowBaseY = condStartY + (row === 0 ? 0 : rowH[0] + COND_PY);
+  let rowBaseY = condStartY;
+  for (let row = 0; row < numCondRows; row++) {
     for (let col = 0; col < 2; col++) {
       const idx = row * 2 + col;
+      if (idx >= condWrapped.length) continue;
       const condX = ML + COND_PX + col * (condColW + COND_GAP);
       const lines = condWrapped[idx];
       lines.forEach((lineWords, li) => {
@@ -563,6 +572,7 @@ const generatePDFInternal = async (proforma: Proforma, company: CompanyInfo): Pr
         });
       });
     }
+    rowBaseY += rowH[row] + COND_PY;
   }
 
   y += condBoxH + 5;
