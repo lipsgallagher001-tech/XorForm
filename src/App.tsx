@@ -914,7 +914,7 @@ export default function App() {
 
         {/* ── PANNEAU ÉDITEUR (GAUCHE) ── */}
         <section className={`w-full lg:w-[480px] bg-slate-50/60 border-r border-border flex flex-col flex-1 min-h-0 lg:flex-none lg:shrink-0 overflow-y-auto ${mobileView === 'editor' ? 'flex' : 'hidden lg:flex'}`}>
-          <div className="p-4 sm:p-6 space-y-5 flex-1">
+          <div className="p-4 pb-24 sm:p-6 sm:pb-24 lg:pb-6 space-y-5 flex-1">
 
             {/* Sélecteur de type de document (Pill Segmenté) */}
             <div className="bg-slate-200/60 p-1 rounded-xl flex gap-1 border border-slate-200">
