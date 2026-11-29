@@ -413,8 +413,22 @@ export default function A4Preview({
           </div>
         </div>
 
-        {/* ── FOOTER 3 ZONES ─────────────────────────────────────────── */}
-        <div className="relative z-10 mt-[1.5cqw] shrink-0">
+        {/* ── SIGNATURE + CACHET (sous les conditions) ───────────────── */}
+        {(companyInfo.stamp || companyInfo.signature) && (
+          <div className="relative z-10 mt-[2.5cqw] flex items-center justify-center gap-[3cqw] shrink-0" style={{ paddingLeft: '8%', paddingRight: '8%' }}>
+            {companyInfo.stamp && (
+              <img src={companyInfo.stamp} alt="Cachet" className="object-contain mix-blend-multiply opacity-80"
+                style={{ height: `${(companyInfo.stampHeight || 25) * 0.45}cqw` }} />
+            )}
+            {companyInfo.signature && (
+              <img src={companyInfo.signature} alt="Signature" className="object-contain mix-blend-multiply"
+                style={{ height: `${(companyInfo.signatureHeight || 25) * 0.45}cqw` }} />
+            )}
+          </div>
+        )}
+
+        {/* ── FOOTER ─────────────────────────────────────────────────── */}
+        <div className="relative z-10 mt-auto pt-[2cqw] shrink-0">
           {/* Ligne séparatrice */}
           <div className="w-full h-[0.12cqw] bg-slate-200" />
 
@@ -430,20 +444,6 @@ export default function A4Preview({
                 </>
               )}
             </div>
-
-            {/* Signature + Cachet (centre) */}
-            {(companyInfo.stamp || companyInfo.signature) && (
-              <div className="flex items-end gap-[2cqw] px-[3cqw]">
-                {companyInfo.stamp && (
-                  <img src={companyInfo.stamp} alt="Cachet" className="object-contain mix-blend-multiply opacity-80"
-                    style={{ height: `${(companyInfo.stampHeight || 25) * 0.45}cqw` }} />
-                )}
-                {companyInfo.signature && (
-                  <img src={companyInfo.signature} alt="Signature" className="object-contain mix-blend-multiply"
-                    style={{ height: `${(companyInfo.signatureHeight || 25) * 0.45}cqw` }} />
-                )}
-              </div>
-            )}
 
             {/* Coordonnées */}
             <div className="flex flex-col items-end gap-[0.2cqw]">
