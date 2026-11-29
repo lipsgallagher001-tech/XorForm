@@ -53,13 +53,15 @@ export const getConditions = (
   return docType === 'PROFORMA'
     ? [
         { bold: '70% d\'acompte', rest: 'exigé avant le début des travaux — solde à la livraison.' },
-        { bold: '2 retouches incluses', rest: '— toute modification supplémentaire sera facturée.' },
+        { bold: '2 retouches incluses', rest: '— toute modification au-delà sera facturée en supplément.' },
+        { bold: 'Fichiers sources exclus', rest: '— les fichiers modifiables restent la propriété du graphiste (seul le livrable final est inclus).' },
         { bold: 'Délais démarrent', rest: 'à réception de l\'acompte et des éléments fournis par le client.' },
         { bold: 'En cas d\'annulation', rest: 'après démarrage, l\'acompte versé reste définitivement acquis.' },
       ]
     : [
         { bold: 'Facture acquittée', rest: 'ou solde à régler selon les modalités convenues.' },
-        { bold: '2 retouches incluses', rest: '— toute modification supplémentaire sera facturée.' },
+        { bold: '2 retouches incluses', rest: '— toute modification au-delà sera facturée en supplément.' },
+        { bold: 'Fichiers sources exclus', rest: '— seule la prestation et le livrable final sont facturés ; les fichiers sources restent propriété du graphiste.' },
         { bold: 'Livraison finale', rest: 'réception et validation des livrables selon le devis.' },
         { bold: 'Garantie & Support', rest: 'conformité et assistance technique sur les travaux livrés.' },
       ];
