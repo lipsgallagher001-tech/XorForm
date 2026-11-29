@@ -577,7 +577,7 @@ const generatePDFInternal = async (proforma: Proforma, company: CompanyInfo): Pr
     const stampHh = company.stampHeight   || 25;
     const sigHh   = company.signatureHeight || 25;
     const maxH = Math.max(stampHh, sigHh);
-    const sigAreaY = footerY - maxH - 6;
+    const sigAreaY = Math.min(y + 6, footerY - maxH - 6);
 
     let totalImgW = 0;
     if (stampOpt && sigOpt) totalImgW = stampW + sigW + 8;
