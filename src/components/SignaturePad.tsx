@@ -79,13 +79,13 @@ export default function SignaturePad({ onSave, onCancel }: SignaturePadProps) {
       <div className="relative rounded-xl border border-slate-300 bg-white overflow-hidden">
         <canvas
           ref={canvasRef}
-          width={400}
-          height={150}
+          width={500}
+          height={240}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="w-full h-[110px] cursor-crosshair touch-none block"
+          className="w-full h-[180px] sm:h-[200px] cursor-crosshair touch-none block"
         />
         {!hasDrawn && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] text-slate-400 font-medium">
